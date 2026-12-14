@@ -1,0 +1,149 @@
+UROP PROJECT - FINAL CONSOLIDATED RESEARCH SUMMARY
+Date: 14 December 2026
+
+Project:
+Diffusion Based Unsupervised Preprocessing for Chest X-Ray
+Enhancement in Tuberculosis Detection
+
+1. DATASETS AND PREPROCESSING
+
+IN-CXR:
+- Normal images: 307
+- Abnormal images: 962
+- Total images: 1,269
+- Training: 887
+- Validation: 190
+- Testing: 192
+- Study-level split; patient-level independence could not
+  be established because patient identifiers were unavailable.
+
+Shenzhen:
+- Normal images: 326
+- Abnormal images: 336
+- Total images: 662
+- Training: 463
+- Validation: 99
+- Testing: 100
+- Labels represent the dataset's radiographic categories,
+  not necessarily microbiologically confirmed active TB.
+- Filename-derived identifiers are not verified patient IDs.
+
+2. CONDITIONAL DIFFUSION MODEL
+
+- Best validation loss: 0.002304
+- Best epoch: 11
+- The model was implemented and trained using synthetic
+  degradation and noise-prediction loss.
+- Exploratory sampling did not demonstrate sufficiently
+  faithful restoration.
+- The diffusion model remains experimental.
+
+3. RESIDUAL CNN RESTORATION
+
+Synthetic full-reference test metrics:
+
+Metric       Degraded       Restored
+MAE          0.022628       0.015159
+RMSE         0.026879       0.018510
+SSIM         0.846173       0.938959
+
+CLAHE comparison on the same degraded inputs:
+- MAE: 0.058584
+- RMSE: 0.070521
+- SSIM: 0.734637
+
+- Improved images: 178/192 (92.71%)
+- Worsened images: 14/192 (7.29%)
+- Worsened cases showed stronger average darkening.
+- Edge IoU changed from 0.638981 to 0.639204.
+
+These are synthetic full-reference image-quality results.
+They do not establish clinical image quality or preservation
+of diagnostic details.
+
+4. SHENZHEN CLASSIFICATION - RECREATED CNN MODELS
+
+Test set: 100 images.
+
+Baseline CNN:
+- Accuracy: 0.7400
+- Balanced accuracy: 0.7423
+- Sensitivity: 0.6275
+- Specificity: 0.8571
+- F1-score: 0.7111
+- ROC-AUC: 0.7879
+- Confusion matrix: [[42, 7], [19, 32]]
+
+Improved CNN:
+- Accuracy: 0.8000
+- Balanced accuracy: 0.8003
+- Sensitivity: 0.7843
+- Specificity: 0.8163
+- F1-score: 0.8000
+- ROC-AUC: 0.8832
+- Confusion matrix: [[40, 9], [11, 40]]
+
+The recreated Improved CNN performed better than the
+recreated Baseline CNN on these test metrics.
+
+The test set had already been examined in earlier
+experiments. This evaluation is a reproduction, not an
+independent untouched final test.
+
+5. HISTORICAL MODEL RECORDS
+
+Historical Improved CNN test accuracy: 0.8000
+Historical ROC-AUC: 0.855142
+
+The original Shenzhen CNN checkpoints were unavailable.
+The current Baseline and Improved CNN checkpoints are
+recreated models, not recovered original checkpoints.
+
+6. SCIENTIFIC LIMITATIONS
+
+- IN-CXR Normal/Abnormal categories are not verified
+  TB-positive/TB-negative diagnostic labels.
+- No TB detection result can be inferred from IN-CXR.
+- Shenzhen radiographic labels do not necessarily represent
+  microbiologically confirmed active TB.
+- Shenzhen splitting was image-level, not verified
+  patient-level.
+- The Shenzhen test set was previously examined.
+- Synthetic degradation may not represent real clinical
+  image degradation.
+- Original images are not guaranteed clinically perfect
+  restoration references.
+- Clinical preservation and diagnostic benefit remain
+  unvalidated.
+
+7. FINAL EXPERIMENTAL CONCLUSION
+
+The Residual CNN improved synthetic full-reference
+restoration metrics under the experimental degradation
+setup. The conditional diffusion model was implemented
+but did not demonstrate sufficiently faithful restoration.
+
+The recreated Improved CNN achieved 80% accuracy and
+0.8832 ROC-AUC on the Shenzhen test set for the dataset's
+radiographic classification task.
+
+The experiments do not establish that image restoration
+improves TB detection or clinical outcomes.
+
+8. PROJECT STATUS
+
+Completed:
+- Dataset preparation and preprocessing
+- Conditional diffusion implementation and training
+- Residual CNN restoration experiments
+- Restoration comparison and failure analysis
+- Shenzhen classification experiments
+- Recreated CNN test evaluation
+- Stage 10 visualizations
+- Results inventory and recovery audit
+
+Pending:
+- Final UROP report
+- Final presentation
+- References and final documentation
+- Viva preparation
